@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_test_apk:
-        description: Publish the Android 0.1.0 test APK
+        description: Publish the Android 0.1.1 test APK
         type: boolean
         default: false
 permissions:
@@ -72,7 +72,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.0-android Kule-Ustasi-Test.apk \
+          gh release create v0.1.1-android Kule-Ustasi-Test.apk \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Kule Ustası 0.1.0 Android Test" \
-            --notes "GitHub Actions ile üretilen Android rekor modu test sürümü. Android 7.0 ve üzeri."
+            --title "Kule Ustası 0.1.1 Android Test" \
+            --notes "GitHub Actions ile üretilen Android test sürümü. Blok bırakma dokunuşu düzeltildi. Android 7.0 ve üzeri."
