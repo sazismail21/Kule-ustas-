@@ -10,7 +10,7 @@ window/size/viewport_height=750
 window/size/window_width_override=420
 window/size/window_height_override=750
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
+window/stretch/aspect="expand"
 window/handheld/orientation=1
 
 [rendering]
