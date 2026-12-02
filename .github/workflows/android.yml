@@ -18,7 +18,14 @@ jobs:
       - name: Install export tools
         run: |
           set -euo pipefail
-          sdkmanager "build-tools;36.0.0"
+          sdk="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$sdk/build-tools"
+          curl -fLsS --retry 3 https://dl.google.com/android/repository/build-tools_r36_linux.zip -o "$RUNNER_TEMP/build-tools.zip"
+          curl -fLsS --retry 3 https://dl.google.com/android/repository/platform-tools_r37.0.3-linux.zip -o "$RUNNER_TEMP/platform-tools.zip"
+          unzip -oq "$RUNNER_TEMP/build-tools.zip" -d "$sdk/build-tools"
+          mv "$sdk/build-tools/android-16" "$sdk/build-tools/36.0.0"
+          unzip -oq "$RUNNER_TEMP/platform-tools.zip" -d "$sdk"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
           base=https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
           curl -fLsS --retry 3 "$base/Godot_v4.7.2-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
           curl -fLsS --retry 3 "$base/Godot_v4.7.2-stable_export_templates.tpz" -o "$RUNNER_TEMP/templates.tpz"
