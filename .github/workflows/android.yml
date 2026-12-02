@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_test_apk:
+        description: Publish the Android 0.1.0 test APK
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -53,3 +58,21 @@ jobs:
           path: ${{ runner.temp }}/Kule-Ustasi-Test.apk
           if-no-files-found: error
           retention-days: 14
+  publish-test-apk:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_test_apk }}
+    needs: apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kule-Ustasi-Android
+      - name: Publish APK on GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0-android Kule-Ustasi-Test.apk \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Kule Ustası 0.1.0 Android Test" \
+            --notes "GitHub Actions ile üretilen Android rekor modu test sürümü. Android 7.0 ve üzeri."
