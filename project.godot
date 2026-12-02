@@ -2,6 +2,7 @@ config_version=5
 
 [application]
 config/name="Kule Ustası"
+config/icon="res://assets/uygulama-simgesi.png"
 run/main_scene="res://oyun.tscn"
 
 [display]
@@ -12,6 +13,9 @@ window/size/window_height_override=750
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1
+
+[audio]
+general/text_to_speech=true
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
